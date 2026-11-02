@@ -2,6 +2,7 @@ import { Logger } from "commandkit";
 import { Client } from "discord.js";
 import cron from "node-cron";
 import connectMongo from "./app/mongo";
+import getPsgRequest from "./app/RESTClient";
 
 let isReady = false;
 
@@ -52,4 +53,20 @@ cron.schedule("* * * * *", async () => {
   }
 });
 
+/*
+ * The following code is a debug PSG request to read the EU Holdfast server variables.
+ * It is currently commented out.
+ */
+
+/*
+getPsgRequest(
+  process.env.PSG_API_URL!,
+  process.env.EU_HOLDFAST_SERVER_UUID!,
+  "/startup",
+  process.env.PSG_TOKEN!,
+)
+  .then((data) => Logger.debug(JSON.stringify(data, null, 2)))
+  .catch((error) => Logger.error(`PSG request failed: ${error}`));
+
+*/
 export default client;

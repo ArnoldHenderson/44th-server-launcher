@@ -64,17 +64,24 @@ export const chatInput: ChatInputCommand = async (ctx) => {
     .setTitle("Server Launcher")
     .setDescription("Click the button below to configure the servers.");
 
-  const button = {
+  const buttonEU = {
     type: 2,
     style: 1,
     label: "Configure EU Server",
     custom_id: "configure_EU_server",
   };
 
+  const buttonNA = {
+    type: 2,
+    style: 1,
+    label: "Configure NA Server",
+    custom_id: "configure_NA_server",
+  };
+
   try {
     const message = await interaction.editReply({
       embeds: [embed],
-      components: [{ type: 1, components: [button] }],
+      components: [{ type: 1, components: [buttonEU, buttonNA] }],
     });
     await mongoClient.db("serverLauncher").collection("config").insertOne({
       launcherEmbedMessageSent: true,
