@@ -4,8 +4,7 @@ import readEUServerVars from "../../ReadServerVars";
 import hasAdminRole from "../../hasAdminRole";
 
 export const metadata = {
-  guilds: [process.env["44TH_GUILD_ID"]!],
-  userPermissions: ["Administrator"],
+  guilds: [process.env["44TH_GUILD_ID"], process.env["44TH_EVENT_GUILD_ID"]],
 };
 
 export const command: CommandData = {
