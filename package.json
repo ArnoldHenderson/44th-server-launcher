@@ -6,9 +6,9 @@
   "private": true,
   "main": "dist/index.js",
   "scripts": {
-    "dev": "commandkit dev",
+    "dev": "node --env-file=stack.env node_modules/commandkit/bin/index.mjs dev",
     "build": "commandkit build",
-    "start": "commandkit start"
+    "start": "node --env-file=stack.env node_modules/commandkit/bin/index.mjs start"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
@@ -16,6 +16,8 @@
   },
   "dependencies": {
     "commandkit": "^1.2.6",
-    "discord.js": "^14.28.0"
+    "discord.js": "^14.28.0",
+    "mongodb": "^7.8.0",
+    "node-cron": "^4.6.0"
   }
 }
