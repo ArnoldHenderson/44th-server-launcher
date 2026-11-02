@@ -27,7 +27,6 @@ connectMongo().catch((error) => {
 
 // Log to Uptime Kuma every minute if the bot is ready and the URL is set
 client.once("clientReady", () => {
-  Logger.info(`Logging to Uptime Kuma`);
   if (process.env.UPTIME_KUMA_URL) {
     Logger.info(
       `Uptime Kuma Push URL is set. Will log to Uptime Kuma or any service that supports it.`,
