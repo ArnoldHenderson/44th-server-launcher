@@ -1,6 +1,5 @@
 import { CommandData, ChatInputCommand } from "commandkit";
 import { Logger } from "commandkit/logger";
-import readEUServerVars from "../../ReadServerVars";
 import connectMongo from "../../mongo";
 
 export const metadata = {

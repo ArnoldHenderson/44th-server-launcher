@@ -1,4 +1,3 @@
-import connectMongo from "./mongo";
 import { Logger } from "commandkit/logger";
 
 export default async function getPsgRequest(

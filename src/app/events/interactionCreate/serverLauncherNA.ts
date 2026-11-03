@@ -12,6 +12,7 @@ const serverLauncher: EventHandler<"interactionCreate"> = async (
   ) {
     return;
   }
+
   if (!(await hasAdminRole(interaction))) {
     await interaction.reply({
       content: "You do not have the required admin role to use this.",
