@@ -64,21 +64,24 @@ cron.schedule("* * * * *", async () => {
 
 /*
 getRequest(
-  process.env.BRUH_API_URL!,
+  process.env.NA_API_URL!,
   process.env.NA_HOLDFAST_SERVER_UUID!,
   "/startup",
-  process.env.BRUH_TOKEN!,
+  process.env.NA_TOKEN!,
 )
   .then((data) => Logger.debug(JSON.stringify(data, null, 2)))
-  .catch((error) => Logger.error(`PSG request failed: ${error}`));
+  .catch((error) => Logger.error(`NA request failed: ${error}`));
 */
 
 /*
  * Gets config names and numbers from the ENV file. This is to debug.
  */
+
+/*
 Logger.debug(
   `Config Names and Values: ${JSON.stringify(fetchHFConfigNamesAndValues(), null, 2)}`,
 );
 Logger.debug(`Config Amount: ${fetchHFConfigAmount()}`);
+*/
 
 export default client;

@@ -23,7 +23,7 @@ export default async function connectMongo(): Promise<MongoClient> {
         return client;
       })
       .catch((error) => {
-        Logger.error`MongoDB connection failed ${error}`;
+        Logger.error(`MongoDB connection failed ${error}`);
         throw error;
       });
   }
