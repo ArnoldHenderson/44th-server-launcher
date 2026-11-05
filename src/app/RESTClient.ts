@@ -13,19 +13,26 @@ export default async function getPsgRequest(
 
   Logger.debug(`Making request to ${url}$${serverUUID}${endpoint}`);
 
-  const response = await fetch(`${url}${serverUUID}${endpoint}`, {
-    headers: {
-      Authorization: `Bearer ${apiToken}`,
-    },
-  });
-  if (!response.ok) {
-    throw new Error(`Request failed with status ${response.status}`);
-  }
+  try {
+    const response = await fetch(`${url}${serverUUID}${endpoint}`, {
+      headers: {
+        Authorization: `Bearer ${apiToken}`,
+      },
+    });
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
+    }
 
-  if (response.ok) {
-    Logger.info(
-      `[REST] Request to ${url}${serverUUID}${endpoint} succeeded with status ${response.status}`,
+    if (response.ok) {
+      Logger.info(
+        `[REST] Request to ${url}${serverUUID}${endpoint} succeeded with status ${response.status}`,
+      );
+    }
+    return await response.json();
+  } catch (error) {
+    Logger.error(
+      `Error making request to ${url}${serverUUID}${endpoint}: ${error}`,
     );
+    throw error;
   }
-  return await response.json();
 }

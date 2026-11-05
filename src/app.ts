@@ -58,6 +58,7 @@ cron.schedule("* * * * *", async () => {
  * It is currently commented out.
  */
 
+/*
 getPsgRequest(
   process.env.PSG_API_URL!,
   process.env.EU_HOLDFAST_SERVER_UUID!,
@@ -66,5 +67,6 @@ getPsgRequest(
 )
   .then((data) => Logger.debug(JSON.stringify(data, null, 2)))
   .catch((error) => Logger.error(`PSG request failed: ${error}`));
+*/
 
 export default client;
