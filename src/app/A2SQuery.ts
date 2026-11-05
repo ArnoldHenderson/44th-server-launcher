@@ -30,7 +30,7 @@ function parseInfo(buf: Buffer): A2SInfo {
 export function queryA2SInfo(
   host: string,
   port: number,
-  timeoutMs = 3000,
+  timeoutMs = 5000,
 ): Promise<A2SInfo> {
   return new Promise((resolve, reject) => {
     const socket = dgram.createSocket("udp4");

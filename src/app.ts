@@ -2,7 +2,11 @@ import { Logger } from "commandkit";
 import { Client } from "discord.js";
 import cron from "node-cron";
 import connectMongo from "./app/mongo";
-import getPsgRequest from "./app/RESTClient";
+import { getRequest } from "./app/RESTClient";
+import {
+  fetchHFConfigNamesAndValues,
+  fetchHFConfigAmount,
+} from "./app/FetchHFConfigs";
 
 let isReady = false;
 
@@ -54,19 +58,27 @@ cron.schedule("* * * * *", async () => {
 });
 
 /*
- * The following code is a debug PSG request to read the EU Holdfast server variables.
+ * The following code is a debug GET request to read the Holdfast server variables.
  * It is currently commented out.
  */
 
 /*
-getPsgRequest(
-  process.env.PSG_API_URL!,
-  process.env.EU_HOLDFAST_SERVER_UUID!,
+getRequest(
+  process.env.BRUH_API_URL!,
+  process.env.NA_HOLDFAST_SERVER_UUID!,
   "/startup",
-  process.env.PSG_TOKEN!,
+  process.env.BRUH_TOKEN!,
 )
   .then((data) => Logger.debug(JSON.stringify(data, null, 2)))
   .catch((error) => Logger.error(`PSG request failed: ${error}`));
 */
+
+/*
+ * Gets config names and numbers from the ENV file. This is to debug.
+ */
+Logger.debug(
+  `Config Names and Values: ${JSON.stringify(fetchHFConfigNamesAndValues(), null, 2)}`,
+);
+Logger.debug(`Config Amount: ${fetchHFConfigAmount()}`);
 
 export default client;

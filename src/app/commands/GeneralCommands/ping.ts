@@ -1,5 +1,9 @@
 import type { ChatInputCommand, MessageCommand, CommandData } from "commandkit";
 
+export const metadata = {
+  guilds: [process.env["44TH_GUILD_ID"]],
+};
+
 export const command: CommandData = {
   name: "ping",
   description: "Ping the bot to check if it's online.",
