@@ -3,9 +3,6 @@ import dgram from "node:dgram";
 export interface A2SInfo {
   name: string;
   map: string;
-  game: string;
-  players: number;
-  maxPlayers: number;
 }
 
 const HEADER = Buffer.from([0xff, 0xff, 0xff, 0xff]);
@@ -23,19 +20,10 @@ function readString(buf: Buffer, offset: number): [string, number] {
 function parseInfo(buf: Buffer): A2SInfo {
   // Skip header (4 bytes), response type (0x49) and protocol (1 byte)
   let offset = 6;
-  let name: string, map: string, folder: string, game: string;
+  let name: string, map: string;
   [name, offset] = readString(buf, offset);
   [map, offset] = readString(buf, offset);
-  [folder, offset] = readString(buf, offset);
-  [game, offset] = readString(buf, offset);
-  offset += 2; // Steam app id
-  return {
-    name,
-    map,
-    game,
-    players: buf.readUInt8(offset),
-    maxPlayers: buf.readUInt8(offset + 1),
-  };
+  return { name, map };
 }
 
 /** Sends an A2S_INFO query over UDP. Rejects on timeout or socket error. */
