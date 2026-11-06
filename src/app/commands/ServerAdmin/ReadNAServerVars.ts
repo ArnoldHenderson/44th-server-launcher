@@ -29,7 +29,7 @@ export const chatInput: ChatInputCommand = async (ctx) => {
 
     // Removed manual role checking as hasAdminRole handles it
 
-    // Read EU server variables
+    // Read NA server variables
     const vars = await readNAServerVars();
 
     const serverName = vars.data.find(

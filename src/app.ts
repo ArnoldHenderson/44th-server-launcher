@@ -2,7 +2,7 @@ import { Logger } from "commandkit";
 import { Client } from "discord.js";
 import cron from "node-cron";
 import connectMongo from "./app/mongo";
-import { getRequest } from "./app/RESTClient";
+import { getRequest, putRequest } from "./app/RESTClient";
 import {
   fetchHFConfigNamesAndValues,
   fetchHFConfigAmount,
@@ -61,7 +61,6 @@ cron.schedule("* * * * *", async () => {
  * The following code is a debug GET request to read the Holdfast server variables.
  * It is currently commented out.
  */
-
 /*
 getRequest(
   process.env.NA_API_URL!,
@@ -76,12 +75,30 @@ getRequest(
 /*
  * Gets config names and numbers from the ENV file. This is to debug.
  */
-
 /*
 Logger.debug(
   `Config Names and Values: ${JSON.stringify(fetchHFConfigNamesAndValues(), null, 2)}`,
 );
 Logger.debug(`Config Amount: ${fetchHFConfigAmount()}`);
+*/
+
+/*
+ * Debug to test PUT Requests to the Holdfast servers (Replace EU with NA if needed)
+ */
+/*
+const newServerName = "44th Regiment of Foot | Test Server Name";
+
+const serverNamePUT = { key: "SERVER_NAME", value: newServerName };
+
+const result = await putRequest(
+  process.env.EU_API_URL!,
+  process.env.EU_HOLDFAST_SERVER_UUID!,
+  "/startup/variable",
+  process.env.EU_TOKEN!,
+  serverNamePUT,
+);
+
+Logger.debug(`PUT request result: ${JSON.stringify(result, null, 2)}`);
 */
 
 export default client;
