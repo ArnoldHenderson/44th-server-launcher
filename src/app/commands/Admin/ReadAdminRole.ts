@@ -3,7 +3,7 @@ import { Logger } from "commandkit/logger";
 import connectMongo from "../../mongo";
 
 export const metadata = {
-  guilds: [process.env["44TH_GUILD_ID"]],
+  guilds: [process.env["44TH_GUILD_ID"], process.env["44TH_EVENT_GUILD_ID"]],
   userPermissions: ["Administrator"],
 };
 
