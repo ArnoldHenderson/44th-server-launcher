@@ -196,7 +196,7 @@ const serverLauncher: EventHandler<"interactionCreate"> = async (
         killCommand,
       );
 
-      await new Promise((resolve) => setTimeout(resolve, 2000)); // Wait for 2 seconds after sending the kill command
+      await new Promise((resolve) => setTimeout(resolve, 5000)); // Wait for 5 seconds after sending the kill command
 
       await postRequest(
         process.env.EU_API_URL!,

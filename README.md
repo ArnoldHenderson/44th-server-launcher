@@ -10,6 +10,18 @@ Thanks for choosing CommandKit to build your Discord bot!
 npx commandkit dev
 ```
 
+## Running with Docker Compose
+
+Copy `stack.env.example` to `stack.env` and fill in the required values, then run:
+
+```
+docker compose up --build -d
+```
+
+Compose supplies `stack.env` at runtime. Local dependencies and build outputs
+are excluded from the Docker build context so the image uses Linux dependencies
+installed inside the build stage.
+
 ## Useful links
 
 -   [Documentation](https://commandkit.dev)

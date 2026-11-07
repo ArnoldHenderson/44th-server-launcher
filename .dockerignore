@@ -1,0 +1,13 @@
+.git
+node_modules
+dist
+build
+out
+.commandkit
+compiled-commandkit.config.mjs
+*.env
+*.env.*
+.env
+.env.*
+*.log
+RETURNED_VARS*.json
