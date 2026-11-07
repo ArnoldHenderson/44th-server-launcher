@@ -10,4 +10,5 @@ compiled-commandkit.config.mjs
 .env
 .env.*
 *.log
+.README.md
 RETURNED_VARS*.json

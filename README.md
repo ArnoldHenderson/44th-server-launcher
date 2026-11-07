@@ -6,7 +6,7 @@ Thanks for choosing CommandKit to build your Discord bot!
 
 ## To run this project
 
-```
+```bash
 npx commandkit dev
 ```
 
@@ -14,7 +14,7 @@ npx commandkit dev
 
 Copy `stack.env.example` to `stack.env` and fill in the required values, then run:
 
-```
+```bash
 docker compose up --build -d
 ```
 
@@ -24,5 +24,5 @@ installed inside the build stage.
 
 ## Useful links
 
--   [Documentation](https://commandkit.dev)
--   [Discord](https://commandkit.dev/discord)
+- [Documentation](https://commandkit.dev)
+- [Documentation](https://commandkit.dev)
