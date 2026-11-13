@@ -19,7 +19,11 @@ export const chatInput: ChatInputCommand = async (ctx) => {
         name: "/ping",
         value: "`ping` - Pings the bot to check if it's online.",
       },
-      { name: "/help", value: "`help` - Displays commands for the bot." },
+      {
+        name: "/help",
+        value:
+          "`help` - Displays this embed with the list of available commands for the bot.",
+      },
       {
         name: "/setadminrole",
         value: "`setadminrole` - Sets the server config role for the guild.",
