@@ -199,7 +199,7 @@ const serverLauncher: EventHandler<"interactionCreate"> = async (
 
       await new Promise((resolve) => setTimeout(resolve, 5000)); // Wait for 5 seconds after sending the kill command
 
-      const startResult = await postRequest(
+      await postRequest(
         process.env.EU_API_URL!,
         process.env.EU_HOLDFAST_SERVER_UUID!,
         "/power",
@@ -216,7 +216,7 @@ const serverLauncher: EventHandler<"interactionCreate"> = async (
         process.env["44TH_LOG_CHANNEL_ID"]!,
       );
 
-      if (logChannel?.isSendable() && startResult == 200) {
+      if (logChannel?.isSendable()) {
         const embed = new EmbedBuilder()
           .setTitle(
             "EU Holdfast Server Rebooted Successfully with new configuration",
