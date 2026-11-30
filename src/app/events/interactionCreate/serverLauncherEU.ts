@@ -2,6 +2,7 @@ import type { EventHandler } from "commandkit";
 import { Logger } from "commandkit/logger";
 import {
   MessageFlags,
+  EmbedBuilder,
   StringSelectMenuBuilder,
   ActionRowBuilder,
   StringSelectMenuOptionBuilder,
@@ -198,7 +199,7 @@ const serverLauncher: EventHandler<"interactionCreate"> = async (
 
       await new Promise((resolve) => setTimeout(resolve, 5000)); // Wait for 5 seconds after sending the kill command
 
-      await postRequest(
+      const startResult = await postRequest(
         process.env.EU_API_URL!,
         process.env.EU_HOLDFAST_SERVER_UUID!,
         "/power",
@@ -210,10 +211,50 @@ const serverLauncher: EventHandler<"interactionCreate"> = async (
         content: `✅ Server rebooted successfully`,
         components: [],
       });
+
+      const logChannel = await interaction.client.channels.fetch(
+        process.env["44TH_LOG_CHANNEL_ID"]!,
+      );
+
+      if (logChannel?.isSendable() && startResult == 200) {
+        const embed = new EmbedBuilder()
+          .setTitle(
+            "EU Holdfast Server Rebooted Successfully with new configuration",
+          )
+          .setDescription(
+            `EU server configuration updated and rebooted successfully.`,
+          )
+          .addFields(
+            {
+              name: "Server Name",
+              value: serverName ?? "Unknown",
+              inline: true,
+            },
+            {
+              name: "Server Password",
+              value: serverPassword ?? "Unknown",
+              inline: true,
+            },
+            {
+              name: "Server MOTD",
+              value: serverMOTD ?? "Unknown",
+              inline: true,
+            },
+            {
+              name: "Config",
+              value: selectedConfig ?? "Unknown",
+              inline: true,
+            },
+          )
+          .setTimestamp()
+          .setFooter({ text: "44th Server Launcher - 44th Henderson" })
+          .setColor(0x00ff00);
+        await logChannel.send({ embeds: [embed] });
+      }
     } catch (error) {
       Logger.error(`Error updating server configuration: ${error}`);
       await interaction.editReply({
-        content: `❌ Error updating configuration: ${error}`,
+        content: `❌ Error updating configuration:\n ${error}`,
         components: [],
       });
     }
