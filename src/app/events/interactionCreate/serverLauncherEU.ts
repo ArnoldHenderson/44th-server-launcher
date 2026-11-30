@@ -245,6 +245,11 @@ const serverLauncher: EventHandler<"interactionCreate"> = async (
               value: selectedConfig ?? "Unknown",
               inline: true,
             },
+            {
+              name: "Rebooted By",
+              value: interaction.user.tag ?? "Unknown",
+              inline: true,
+            },
           )
           .setTimestamp()
           .setFooter({ text: "44th Server Launcher - 44th Henderson" })
